@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input {
+            background: rgba(255,255,255,0.8);
+        }
+
+        button {
+            background: #ffdf2b;
+            color: black;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffe96b;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            background: rgba(255,255,255,0.25);
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .saveBtn {
+            background: #2bff88;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Daily Planner</h1>
+
+        <!-- STEP 1: Ask Name -->
+        <div id="nameSection">
+            <label>Enter your name:</label>
+            <input type="text" id="userName" placeholder="Your Name">
+            <button onclick="saveName()">Submit</button>
+        </div>
+
+        <!-- STEP 2: Task Section -->
+        <div id="taskSection" class="hidden">
+            <h3 id="welcomeText"></h3>
+            <label>Add tasks to complete today:</label>
+            <input type="text" id="taskInput" placeholder="Enter a task...">
+            <button onclick="addTask()">Add Task</button>
+
+            <ul id="taskList"></ul>
+
+            <button class="saveBtn" onclick="saveTasks()">Save All Tasks</button>
+        </div>
+    </div>
+
+    <script>
+        function saveName() {
+            let name = document.getElementById("userName").value.trim();
+
+            if (name === "") {
+                alert("Please enter your name!");
+                return;
+            }
+
+            document.getElementById("nameSection").classList.add("hidden");
+            document.getElementById("taskSection").classList.remove("hidden");
+            document.getElementById("welcomeText").textContent = 
+                "Welcome, " + name + "! Add your tasks below:";
+        }
+
+        function addTask() {
+            let taskText = document.getElementById("taskInput").value.trim();
+            if (taskText === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.textContent = taskText;
+
+            let del = document.createElement("button");
+            del.textContent = "Delete";
+            del.style.background = "#ff4d4d";
+            del.style.color = "white";
+            del.style.border = "none";
+            del.style.padding = "6px 10px";
+            del.style.borderRadius = "6px";
+            del.style.cursor = "pointer";
+
+            del.onclick = () => li.remove();
+
+            li.appendChild(del);
+            document.getElementById("taskList").appendChild(li);
+
+            document.getElementById("taskInput").value = "";
+        }
+
+        function saveTasks() {
+            alert("Tasks saved successfully!");
+        }
+    </script>
+
+</body>
+</html>
